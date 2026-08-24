@@ -1,9 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Leaf, Menu, X, Phone } from 'lucide-react';
-import { navLinks } from '@/lib/data';
-import { cn } from '@/lib/utils';
+import { useEffect, useState } from "react";
+import { Leaf, Menu, X, Phone } from "lucide-react";
+import { navLinks } from "@/lib/data";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -12,26 +13,37 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
       className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-all duration-500',
+        "fixed top-0 inset-x-0 z-50 transition-all duration-500",
         scrolled
-          ? 'bg-background/85 backdrop-blur-md border-b border-border/70 shadow-[0_8px_30px_-12px_rgba(28,77,49,0.18)]'
-          : 'bg-transparent'
+          ? "bg-background/85 backdrop-blur-md border-b border-border/70 shadow-[0_8px_30px_-12px_rgba(28,77,49,0.18)]"
+          : "bg-transparent",
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12 h-20 py-3.5">
         {/* Brand */}
-        <a href="#home" className="flex items-center gap-2.5 group">
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md transition-transform duration-300 group-hover:scale-105">
-            <Leaf className="h-5 w-5" />
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-background" />
+        <a
+          href="#home"
+          className="group flex items-center gap-2.5"
+          aria-label="GreenLeaf Paper Exports"
+        >
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary shadow-md transition-transform duration-300 group-hover:scale-105">
+            <Image
+              src="/images/logo.jpg"
+              alt="GreenLeaf Paper Exports logo"
+              fill
+              priority
+              className="object-cover"
+              sizes="40px"
+            />
           </span>
+
           <span className="flex flex-col leading-tight">
             <span className="font-display text-lg font-semibold tracking-tight text-foreground">
               GreenLeaf
@@ -41,7 +53,6 @@ export default function Navbar() {
             </span>
           </span>
         </a>
-
         {/* Desktop nav */}
         <ul className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
@@ -56,7 +67,6 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-
         {/* CTA */}
         <div className="hidden lg:flex items-center gap-3">
           <a
@@ -73,7 +83,6 @@ export default function Navbar() {
             Request Quote
           </a>
         </div>
-
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
@@ -87,8 +96,8 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          'lg:hidden overflow-hidden transition-all duration-400 ease-out bg-background/95 backdrop-blur-md border-b border-border',
-          open ? 'max-h-[560px] opacity-100' : 'max-h-0 opacity-0'
+          "lg:hidden overflow-hidden transition-all duration-400 ease-out bg-background/95 backdrop-blur-md border-b border-border",
+          open ? "max-h-[560px] opacity-100" : "max-h-0 opacity-0",
         )}
       >
         <ul className="flex flex-col px-5 sm:px-8 py-4 gap-1">

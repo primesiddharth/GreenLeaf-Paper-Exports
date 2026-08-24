@@ -1,7 +1,8 @@
-'use client';
+"use client";
 
-import { Leaf, Heart, MapPin, Phone, Mail, ArrowUp } from 'lucide-react';
-import { navLinks, products } from '@/lib/data';
+import { Leaf, Heart, MapPin, Phone, Mail, ArrowUp } from "lucide-react";
+import { navLinks, products } from "@/lib/data";
+import Image from "next/image";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -17,8 +18,15 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-accent">
-                <Leaf className="h-5 w-5" />
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary shadow-md transition-transform duration-300 group-hover:scale-105">
+                <Image
+                  src="/images/logo.jpg"
+                  alt="GreenLeaf Paper Exports logo"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="40px"
+                />
               </span>
               <span className="flex flex-col leading-tight">
                 <span className="font-display text-lg font-semibold">
@@ -30,8 +38,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-primary-foreground/65 max-w-xs">
-              Premium paper products exported from Jaipur, India to importers and
-              converters in 40+ countries. Sustainable. Certified. Reliable.
+              Premium paper products exported from Jaipur, India to importers
+              and converters in 40+ countries. Sustainable. Certified. Reliable.
             </p>
           </div>
 
@@ -111,16 +119,24 @@ export default function Footer() {
             </a>
           </div>
         </div>
-
         {/* Bottom centered */}
-        <div className="flex flex-col items-center justify-center text-center py-8 gap-2">
-          <p className="text-sm text-primary-foreground/75">
+        <div className="flex items-center justify-between gap-2 border-t border-primary-foreground/10 py-7 text-center">
+          <p className="text-xs text-primary-foreground/60">
             &copy; {year} GreenLeaf Paper Exports. All rights reserved.
           </p>
-          <p className="flex items-center gap-1.5 text-sm text-primary-foreground/60">
+
+          <p className="flex items-center gap-1.5 text-xs text-primary-foreground/50">
             Made with
-            <Heart className="h-4 w-4 text-accent animate-pulse-heart" />
-            by Creyotech
+            <Heart className="h-3.5 w-3.5 fill-current text-accent animate-pulse-heart" />
+            by{" "}
+            <a
+              href="https://creyotech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-foreground/70 transition-colors duration-200 hover:text-accent"
+            >
+              Creyotech IT Services
+            </a>
           </p>
         </div>
       </div>
